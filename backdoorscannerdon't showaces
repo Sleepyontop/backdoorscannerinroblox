@@ -1,0 +1,33 @@
+-- Backdoor scanner script
+
+local backdoorCheck = function()
+    -- Function to check for backdoors
+    local player = game.Players.LocalPlayer
+    local character = player.Character or player.CharacterAdded:Wait()
+    
+    local scripts = character:GetChildren()
+    for i, script in ipairs(scripts) do
+        if script:IsA("Script") then
+            -- Check if the script is a backdoor
+            if script.Source:match("backdoor") then
+                print("Backdoor found: ", script.Source)
+            end
+        end
+    end
+end
+
+local gainAdminPermission = function()
+    -- Function to gain admin permission using Delta Executor
+    local deltaExecutor = game.Workspace:WaitForChild("DeltaExecutor")
+    
+    if deltaExecutor then
+        print("Delta Executor found")
+        deltaExecutor:FireServer("admin", "adminpassword") -- Replace "adminpassword" with the actual password
+    else
+        print("Delta Executor not found")
+    end
+end
+
+-- Run the backdoor scanner and gain admin permission
+backdoorCheck()
+gainAdminPermission()
